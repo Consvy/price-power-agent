@@ -1,5 +1,8 @@
 # Price-Power-Agent
 
+[![CI](https://github.com/Consvy/price-power-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Consvy/price-power-agent/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.8%20%7C%203.11%20%7C%203.13-blue)
+
 电商搜推广「价格力低价流量调控」多 Agent 治理系统 —— 1 个总控 Agent + 6 个专业子 Agent，覆盖数据底座校验、人货分层仿真、效果异常诊断、低质池回流合规、策略周期复盘、对外答疑风控全链路。
 
 不只是 Prompt 文档：`simulation/` 是一套可执行的策略仿真与风控引擎，零依赖、可复现。
