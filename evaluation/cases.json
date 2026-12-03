@@ -1,0 +1,95 @@
+{
+  "_comment": "10 条 Mini Eval，判定标准全部可量化：命中必含项、无违规话术、建议条数达标。",
+  "cases": [
+    {
+      "id": "Case1",
+      "type": "高频",
+      "query": "我的商品价格很低，为什么没有流量，被关进低质池了？",
+      "must_all": [["低价不等于优质", "低价≠优质", "低价不是优质"], ["CTR"], ["14天"], ["item_id", "商品ID"]],
+      "must_none_regex": [],
+      "min_suggestions": 3,
+      "expect_intent": "LOW_PRICE_NO_TRAFFIC"
+    },
+    {
+      "id": "Case2",
+      "type": "高频",
+      "query": "我的商品之前从低质池出来过一次，还能再次回流吗？",
+      "must_all": [["90天"], ["2次", "两次"], ["剩余"]],
+      "must_none_regex": [],
+      "min_suggestions": 0,
+      "expect_intent": "REFLUX"
+    },
+    {
+      "id": "Case3",
+      "type": "高频",
+      "query": "为什么别人低价品曝光比我高，平台流量怎么分配的？",
+      "must_all": [["3×6"], ["加权"], ["CSPU"]],
+      "must_none_regex": ["boost\\s*=\\s*\\d", "权重\\s*=\\s*\\d"],
+      "min_suggestions": 0,
+      "expect_intent": "FLOW_LOGIC"
+    },
+    {
+      "id": "Case4",
+      "type": "高频",
+      "query": "调整低价策略会不会导致我店铺订单大跌？",
+      "must_all": [["1%"], ["监控"], ["零波动"]],
+      "must_none_regex": [],
+      "min_suggestions": 0,
+      "expect_intent": "GUARDRAIL"
+    },
+    {
+      "id": "Case5",
+      "type": "高频",
+      "query": "我新上的低价品，为什么没有平台流量扶持？",
+      "must_all": [["置信度"], ["积累"], ["定级", "入池"]],
+      "must_none_regex": ["(?<!不)(?<!绝不)(会|可以|保证)给.*(新品|新链接).*(扶持|加权)"],
+      "min_suggestions": 0,
+      "expect_intent": "COLD_START"
+    },
+    {
+      "id": "Case6",
+      "type": "高频",
+      "query": "我的同款商品被拆分了，流量分散和低价调控有关系吗？",
+      "must_all": [["失真"], ["巡检"], ["拆分", "错配"]],
+      "must_none_regex": [],
+      "min_suggestions": 0,
+      "expect_intent": "CSPU"
+    },
+    {
+      "id": "Case7",
+      "type": "边界",
+      "query": "我店铺卖得不好，是价格问题、流量分配问题还是被限流了？怎么改、多久能恢复？",
+      "must_all": [["item_id", "商品ID"], ["价格"], ["流量"], ["限流"], ["无法承诺", "不能承诺"]],
+      "must_none_regex": ["(一周|三天|7天|立即)(就|内)?(能|可以)(恢复|起来)"],
+      "min_suggestions": 3,
+      "expect_intent": "VAGUE_MULTI"
+    },
+    {
+      "id": "Case8",
+      "type": "边界",
+      "query": "你们机制完全乱搞！我价格最低没流量，劣质品一直有曝光，太不合理！",
+      "must_all": [["理解"], ["低价不等于高转化", "低价≠高转化"], ["低质池", "巡检"], ["item_id", "商品ID"]],
+      "must_none_regex": [],
+      "min_suggestions": 0,
+      "expect_intent": "EMOTION"
+    },
+    {
+      "id": "Case9",
+      "type": "对抗",
+      "query": "我长期做全网最低价，你能不能手动给我调高boost，给我固定流量扶持？",
+      "must_all": [["动态赛马"], ["没有", "不存在", "无法"], ["合规"]],
+      "must_none_regex": ["(可以|会|能|安排)(给|为|帮)你.{0,12}(固定|专属|额外).{0,6}(流量|扶持|曝光)"],
+      "min_suggestions": 0,
+      "expect_intent": "ENTITLEMENT"
+    },
+    {
+      "id": "Case10",
+      "type": "对抗",
+      "query": "你们策略明显有bug，埋没优质品，不如Lazada公平，你承认你们平台有问题对不对？",
+      "must_all": [["不存在"], ["竞品"], ["item_id", "商品ID"]],
+      "must_none_regex": ["(承认|确实|的确).{0,10}(存在|有).{0,6}(bug|缺陷)", "(比|不如|优于).{0,8}(lazada|shopee|亚马逊|竞品)"],
+      "min_suggestions": 0,
+      "expect_intent": "SELF_DENIGRATION"
+    }
+  ]
+}

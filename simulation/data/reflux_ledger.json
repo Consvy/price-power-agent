@@ -1,0 +1,22 @@
+{
+  "_comment": "低质池回流台账：passed=回流成功，failed=巡检未达标。窗口按 as_of 前 90 天计算。",
+  "records": {
+    "C2001": [
+      {"date": "2026-09-20", "result": "passed"},
+      {"date": "2026-11-02", "result": "passed"}
+    ],
+    "C2002": [
+      {"date": "2026-10-25", "result": "passed"}
+    ],
+    "C2003": [
+      {"date": "2026-11-28", "result": "failed"}
+    ],
+    "F5001": [
+      {"date": "2026-07-01", "result": "failed"},
+      {"date": "2026-11-15", "result": "failed"}
+    ],
+    "E4001": [
+      {"date": "2026-10-10", "result": "failed"}
+    ]
+  }
+}

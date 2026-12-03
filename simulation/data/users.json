@@ -1,0 +1,29 @@
+{
+  "_comment": "用户价格敏感度分层的输入特征（脱敏汇总，非个体数据）",
+  "segments": [
+    {
+      "segment_id": "U-S1",
+      "name": "高价格敏感人群",
+      "users": 225000,
+      "low_price_order_ratio": 0.82,
+      "coupon_rate": 0.76,
+      "compare_actions_per_order": 8.4
+    },
+    {
+      "segment_id": "U-S2",
+      "name": "中价格敏感人群",
+      "users": 175000,
+      "low_price_order_ratio": 0.51,
+      "coupon_rate": 0.44,
+      "compare_actions_per_order": 4.1
+    },
+    {
+      "segment_id": "U-S3",
+      "name": "低价格敏感人群",
+      "users": 100000,
+      "low_price_order_ratio": 0.18,
+      "coupon_rate": 0.15,
+      "compare_actions_per_order": 1.2
+    }
+  ]
+}
